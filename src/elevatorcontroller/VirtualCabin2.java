@@ -66,6 +66,10 @@ public class VirtualCabin2 {
         };
     }
 
+    private double timeUntilShouldBeginStop() {
+
+    }
+
     /**
      * Compute the amount of time required to travel `dist` starting at `initialSpeed` and accelerating at `ACC` until
      * reaching `MAX_SPEED`.
@@ -80,9 +84,12 @@ public class VirtualCabin2 {
             return accelTime + (dist - accelDist) / MAX_SPEED;
         }
 
-        // Travel dist while still accelerating. Need to solve dist = v*t + 0.5*ACC*t^2.
-        // Rearranged form of (-v + sqrt(v^2 + 2*ACC*dist)) / ACC that avoids cancellation when v is large.
-        return 2 * dist / (initialSpeed + Math.sqrt(initialSpeed * initialSpeed + 2 * ACC * dist));
+        // Travel dist while still accelerating. Need to solve dist = v*t + 0.5*ACC*t^2 where v = initialSpeed.
+        // Solving via the quadratic equation gives t = (-v + sqrt(v^2 + 2*ACC*dist)) / ACC.
+        // Note: we assume ACC > 0 and dist > 0. That means sqrt(v^2 + 2*ACC*dist) > |v|.
+        // That tells us we should take the positive sign for the +/- sqrt(v^2 + 2*ACC*dist) term, because we want to
+        // solve for a positive t.
+        return (-initialSpeed + Math.sqrt(initialSpeed * initialSpeed + 2 * ACC * dist)) / ACC;
     }
 
     private sealed interface State {
