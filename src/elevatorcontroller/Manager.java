@@ -18,7 +18,11 @@ public class Manager {
         this.elevatorNumber = elevatorNumber;
         SoftwareBusApi bus = new SoftwareBusWrapper();
         ControlCenterApi controlCenter = new VirtualControlCenter(bus, elevatorNumber);
-        CabinApi cabin = new VirtualCabin(bus, elevatorNumber);
+//        CabinApi cabin = new VirtualCabin(bus, elevatorNumber);
+        VirtualCabin2 cabin = new VirtualCabin2(bus, elevatorNumber);
+        Thread cabinThread = new Thread(cabin::run, "virtual-cabin");
+        cabinThread.setDaemon(true);
+        cabinThread.start();
         DoorApi door = new VirtualDoors(bus, elevatorNumber);
         ElevatorController elevatorController = new ElevatorController(controlCenter, cabin, door);
         elevatorController.run();
