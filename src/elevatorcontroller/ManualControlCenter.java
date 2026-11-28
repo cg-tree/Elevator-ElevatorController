@@ -18,8 +18,8 @@ import java.util.UUID;
 public class ManualControlCenter {
     private static final int ELEV_NUM = 1;
 
-    static void main() {
-        SoftwareBusApi bus = new SoftwareBusWrapper();
+    static void main(String[] args) {
+        SoftwareBusApi bus = new SoftwareBusWrapper(SoftwareBusWrapper.portFromArgs(args));
         UUID id = bus.register();
         Scanner in = new Scanner(System.in);
 

@@ -10,13 +10,13 @@ public class Manager {
     /// The number (1-4) of the elevator this Manager is responsible for.
     private int elevatorNumber;
 
-    public Manager(int elevatorNumber) {
+    public Manager(int elevatorNumber, int routerPort) {
         if (elevatorNumber < 1 || elevatorNumber > 4) {
             System.err.println("[Manager] WARNING: elevator controller manager received elevatorNumber = "
             + elevatorNumber + ", which is not in the expected range of 1-4.");
         }
         this.elevatorNumber = elevatorNumber;
-        SoftwareBusApi bus = new SoftwareBusWrapper();
+        SoftwareBusApi bus = new SoftwareBusWrapper(routerPort);
         ControlCenterApi controlCenter = new VirtualControlCenter(bus, elevatorNumber);
 //        CabinApi cabin = new VirtualCabin(bus, elevatorNumber);
         VirtualCabin2 cabin = new VirtualCabin2(bus, elevatorNumber);
@@ -28,7 +28,7 @@ public class Manager {
         elevatorController.run();
     }
 
-    static void main() {
-        new Manager(1);
+    static void main(String[] args) {
+        new Manager(1, SoftwareBusWrapper.portFromArgs(args));
     }
 }
