@@ -1,7 +1,5 @@
 package messages;
 
-import common.BusMessage;
-
 public record MotorStoppedMessage(boolean isStopped) implements BusMessage {
     @Override
     public int topic() {

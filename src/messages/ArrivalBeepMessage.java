@@ -1,7 +1,5 @@
 package messages;
 
-import common.BusMessage;
-
 public record ArrivalBeepMessage(int floor) implements BusMessage {
 
     @Override

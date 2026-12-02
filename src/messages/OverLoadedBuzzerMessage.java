@@ -1,7 +1,5 @@
 package messages;
 
-import common.BusMessage;
-
 public record OverLoadedBuzzerMessage(int cmd) implements BusMessage {
     public static class BuzzerCommand{
         public static final int BUZZER_ON = 1;

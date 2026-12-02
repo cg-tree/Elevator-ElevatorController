@@ -1,6 +1,5 @@
 package messages;
 
-import common.BusMessage;
 import common.Direction;
 
 public record CabinArrivalMessage(int floor, boolean stopped, Direction directionOfTravel) implements BusMessage {

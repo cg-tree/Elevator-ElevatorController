@@ -1,7 +1,5 @@
 package messages;
 
-import common.BusMessage;
-
 public record MoveDoorMessage(DOOR_CMD cmd)implements BusMessage {
     public enum DOOR_CMD{
         CLOSE(0),

@@ -1,7 +1,5 @@
 package messages;
 
-import common.BusMessage;
-
 public record DoorStateMessage(boolean isOpen)implements BusMessage {
 
     public static class Body{

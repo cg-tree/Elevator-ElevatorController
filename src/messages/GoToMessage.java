@@ -1,7 +1,5 @@
 package messages;
 
-import common.BusMessage;
-
 public record GoToMessage(int floor) implements BusMessage {
     @Override
     public int topic() {

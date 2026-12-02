@@ -1,7 +1,5 @@
 package messages;
 
-import common.BusMessage;
-
 public record AlignmentMessage(int floor, ActiveSensors sensors) implements BusMessage {
 
     public enum ActiveSensors {

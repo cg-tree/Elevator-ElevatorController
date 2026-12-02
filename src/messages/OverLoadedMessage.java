@@ -1,7 +1,5 @@
 package messages;
 
-import common.BusMessage;
-
 public record OverLoadedMessage(boolean isOverweight)implements BusMessage {
 
     public static class Body{
