@@ -2,8 +2,8 @@ package messages;
 
 public record MoveDoorMessage(DOOR_CMD cmd)implements BusMessage {
     public enum DOOR_CMD{
-        CLOSE(0),
-        OPEN(1);
+        OPEN(1),
+        CLOSE(2);
         public final int encoding;
         DOOR_CMD(int doorcmd){this.encoding =doorcmd;}
     }

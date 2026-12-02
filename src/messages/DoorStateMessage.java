@@ -3,8 +3,11 @@ package messages;
 public record DoorStateMessage(boolean isOpen)implements BusMessage {
 
     public static class Body{
-        public static int FULLY_OPEN = 1;
-        public static int FULLY_CLOSED = 0;
+        public final static int OPENING = 1;
+        public final static int CLOSING = 2;
+        public final static int FULLY_OPEN = 3;
+        public final static int FULLY_CLOSED = 4;
+        public final static int STOPPED = 5;
     }
     @Override
     public int topic() {
@@ -21,6 +24,6 @@ public record DoorStateMessage(boolean isOpen)implements BusMessage {
 
     @Override
     public DoorStateMessage fromBody(int[] body) {
-        return new DoorStateMessage(Body.FULLY_OPEN == body[0]);
+        return new DoorStateMessage(body[0] != Body.FULLY_CLOSED);
     }
 }
