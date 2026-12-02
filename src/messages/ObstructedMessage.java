@@ -11,15 +11,15 @@ public record ObstructedMessage(boolean isObstructed) implements BusMessage {
     }
 
     @Override
-    public int body() {
+    public int[] body() {
         if(isObstructed){
-            return Body.OBSTRUCTED;
+            return new int[]{Body.OBSTRUCTED};
         }
-        return Body.NOT_OBSTRUCTED;
+        return new int[]{Body.NOT_OBSTRUCTED};
     }
 
     @Override
-    public ObstructedMessage fromBody(int body) {
-        return new ObstructedMessage(body == Body.OBSTRUCTED);
+    public ObstructedMessage fromBody(int[] body) {
+        return new ObstructedMessage(body[0] == Body.OBSTRUCTED);
     }
 }

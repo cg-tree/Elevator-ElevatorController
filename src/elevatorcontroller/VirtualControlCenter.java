@@ -29,16 +29,16 @@ public class VirtualControlCenter implements ControlCenterApi {
     public Optional<ElevatorCommand> receiveCommand() {
         ElevatorCommand elevatorCommand;
         var goToMsg = new GoToMessage(1);
+        var serviceMsg = new ServiceMessage(1);
         Message cmd = bus.getMsg(id,goToMsg.topic(),elevatorNum);
         if (null == cmd){
-            var serviceMsg = new ServiceMessage(1);
             cmd = bus.getMsg(id, serviceMsg.topic(), elevatorNum);
         } else if (null != cmd) {
-            elevatorCommand = new ElevatorCommand.GoTo(cmd.body());
+            elevatorCommand = new ElevatorCommand.GoTo(goToMsg.fromBody(cmd.body()).floor());
             return Optional.of(elevatorCommand);
         }
         if(null != cmd){
-            elevatorCommand = new ElevatorCommand.Service(cmd.body());
+            elevatorCommand = new ElevatorCommand.Service(serviceMsg.fromBody(cmd.body()).floor());
             return Optional.of(elevatorCommand);
 
         }

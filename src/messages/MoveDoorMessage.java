@@ -14,14 +14,14 @@ public record MoveDoorMessage(DOOR_CMD cmd)implements BusMessage {
     }
 
     @Override
-    public int body() {
-        return cmd().encoding;
+    public int[] body() {
+        return new int[]{cmd().encoding};
     }
 
     @Override
-    public MoveDoorMessage fromBody(int body) {
+    public MoveDoorMessage fromBody(int[] body) {
         for(var cmd:DOOR_CMD.values()){
-            if(cmd.encoding == body){
+            if(cmd.encoding == body[0]){
                 return new MoveDoorMessage(cmd);
             }
         }

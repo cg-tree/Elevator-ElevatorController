@@ -12,15 +12,15 @@ public record DoorStateMessage(boolean isOpen)implements BusMessage {
     }
 
     @Override
-    public int body() {
+    public int[] body() {
         if(isOpen){
-            return Body.FULLY_OPEN;
+            return new int[]{Body.FULLY_OPEN};
         }
-        return Body.FULLY_CLOSED;
+        return new int[]{Body.FULLY_CLOSED};
     }
 
     @Override
-    public DoorStateMessage fromBody(int body) {
-        return new DoorStateMessage(Body.FULLY_OPEN == body);
+    public DoorStateMessage fromBody(int[] body) {
+        return new DoorStateMessage(Body.FULLY_OPEN == body[0]);
     }
 }

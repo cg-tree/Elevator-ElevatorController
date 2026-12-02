@@ -12,11 +12,11 @@ public record OverLoadedBuzzerMessage(int cmd) implements BusMessage {
     }
 
     @Override
-    public int body() {
-        return cmd;
+    public int[] body() {
+        return new int[]{cmd};
     }
 
-    public OverLoadedBuzzerMessage fromBody(int body){
-        return new OverLoadedBuzzerMessage( body & BuzzerCommand.BUZZER_ON);//sanitize body
+    public OverLoadedBuzzerMessage fromBody(int[] body){
+        return new OverLoadedBuzzerMessage( body[0] & BuzzerCommand.BUZZER_ON);//sanitize body
     }
 }

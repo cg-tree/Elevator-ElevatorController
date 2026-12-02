@@ -12,16 +12,16 @@ public record OverLoadedMessage(boolean isOverweight)implements BusMessage {
     }
 
     @Override
-    public int body() {
+    public int[] body() {
         if(isOverweight){
-            return Body.OVERWEIGHT;
+            return new int[]{Body.OVERWEIGHT};
         }
-        return Body.NOT_OVERWEIGHT;
+        return new int[]{Body.NOT_OVERWEIGHT};
     }
 
     @Override
-    public OverLoadedMessage fromBody(int body) {
-        if(body == Body.OVERWEIGHT){
+    public OverLoadedMessage fromBody(int[] body) {
+        if(body[0] == Body.OVERWEIGHT){
             return new OverLoadedMessage(true);
         }
         return new OverLoadedMessage(false);

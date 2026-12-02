@@ -7,12 +7,12 @@ public record GoToMessage(int floor) implements BusMessage {
     }
 
     @Override
-    public int body() {
-        return floor;
+    public int[] body() {
+        return new int[]{floor};
     }
 
     @Override
-    public GoToMessage fromBody(int body) {
-        return new GoToMessage(body);
+    public GoToMessage fromBody(int[] body) {
+        return new GoToMessage(body[0]);
     }
 }
