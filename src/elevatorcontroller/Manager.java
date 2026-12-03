@@ -29,6 +29,7 @@ public class Manager {
     }
 
     static void main(String[] args) {
-        new Manager(1, SoftwareBusWrapper.portFromArgs(args));
+        int elevatorNumber = args.length > 1 ? Integer.parseInt(args[1]) : 1;
+        new Manager(elevatorNumber, SoftwareBusWrapper.portFromArgs(args));
     }
 }
